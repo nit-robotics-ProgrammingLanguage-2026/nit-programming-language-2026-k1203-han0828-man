@@ -1,32 +1,35 @@
 #include <stdio.h>
 
-int can_make(int i, int n, int a[], int rem)
+int n;
+int a[15];
+
+int subset_sum(int i, int target)
 {
-    if (i == n) return 0;
-    if (rem == 0) return 1;
-    if (rem < 0) return 0;
-    return can_make(i + 1, n, a, rem - a[i]) || can_make(i + 1, n, a, rem);
+    if (target == 0)
+        return 1;
+
+    if (i >= n || target < 0)
+        return 0;
+
+    return subset_sum(i + 1, target - a[i])
+        || subset_sum(i + 1, target);
 }
 
 int main(void)
 {
-    int n;
-    int a[20];
-    if (scanf("%d", &n) != 1) return 0;
-    for (int i = 0; i < n; i++)
-    {
-        scanf("%d", &a[i]);
-    }
     int target;
+
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
     scanf("%d", &target);
 
-    if (can_make(0, n, a, target))
-    {
+    if (subset_sum(0, target))
         printf("YES\n");
-    }
     else
-    {
         printf("NO\n");
-    }
+
     return 0;
 }
